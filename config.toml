@@ -1,15 +1,16 @@
 # Site settings
-baseurl = "/"
-languageCode = "en-us"
+baseURL = "https://example.org/"
+locale = "en-us"
 title = "Okkur - Syna"
 theme = "syna"
 enableGitInfo = true
-version = "0.17.3"
+version = "0.18.0"
+disableKinds = ["rss", "taxonomy"]
 
 # Google Analytics tracking
-googleAnalytics = ""
-
-disableKinds = ["RSS", "taxonomy", "taxonomyTerm"]
+[services]
+  [services.googleAnalytics]
+    id = ""
 
 [outputs]
   home = ["HTML", "JSON"]
