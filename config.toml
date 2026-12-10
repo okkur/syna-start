@@ -1,11 +1,15 @@
 # Site settings
 baseURL = "https://example.org/"
 locale = "en-us"
+defaultContentLanguage = "en"
 title = "Okkur - Syna"
-theme = "syna"
 enableGitInfo = true
 version = "0.18.0"
 disableKinds = ["rss", "taxonomy"]
+
+[module]
+  [[module.imports]]
+    path = "github.com/okkur/syna"
 
 # Google Analytics tracking
 [services]
@@ -39,19 +43,23 @@ lastmod = ["lastmod", ":git", "date"]
     favicon_png = "favicon.png"
     favicon_svg = "favicon.svg"
 
-  # Piwik tracking
-  [params.analytics.piwik]
+  # Matomo tracking (legacy [params.analytics.piwik] is also supported as a fallback)
+  [params.analytics.matomo]
     #url = ""
     #id = ""
     #domain = "" # Track subdomains via "*.example.com"
+    #filename = "matomo" # Base name for matomo.php / matomo.js (set "piwik" for legacy installs)
     # Optional hash for integrity check
     #hash = "sha512-RfeD0pacGTqy9m7U6PgehQfS4cc7SIt+e+P+H5e848kEvB/RW84CUGO3O4O3LNbxjevym6KPUZ8muPsMrI8WIw=="
+    #disable_cookies = true # Cookieless tracking by default (§ 25(1) TDDDG / GDPR)
+    #dnt = true # Respect client-side Do Not Track by default
 
   # Optional, global disable switch for fontawesome related files
   # For custom fontawesome js files use the custom.js method
   [params.fontawesome]
     disabled = false
     pro = false
+    #subsets = ["brands", "regular", "solid"] # List of used subsets such as ["brands", "regular", "solid", "light", "duotone"]
 
   [params.colors]
     primary = "#00838F"
@@ -62,13 +70,6 @@ lastmod = ["lastmod", ":git", "date"]
     danger = "#dc1200"
     light = "#f8f9fa"
     dark = "#343a40"
-
-# The following flag disables JS minification
-# If you encounter issues with the dropdown menu and the JavaScript controlling
-# it does not load properly, consider turning this to true.
-# See https://github.com/okkur/syna/issues/859 
-[minify]
-disableJS = false
 
 # main/prepend/postpend menus are displayed in nav fragment.
 # Keep an eye out for updates. These will be moved out to make navbar more
